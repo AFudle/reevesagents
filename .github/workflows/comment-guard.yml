@@ -27,4 +27,4 @@ jobs:
       issues: write
       pull-requests: write
       discussions: write
-    uses: mertkayacs/.github/.github/workflows/comment-guard.yml@67885d237bc897c4136e07c502684478f170ee4e # v1
+    uses: mertkayacs/.github/.github/workflows/comment-guard.yml@b79808eb3509c1a93eea5ce1929f6844a3b2e4c3 # v1

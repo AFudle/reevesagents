@@ -108,6 +108,100 @@ describe('the document parser', () => {
   it('refuses an id that cannot double as a spec id', () => {
     expect(() => parsePlanDocument('- [ ] **1.2 a/b** — text')).toThrow(/not usable as an item id/)
   })
+
+  it('skips fenced tilde code blocks and preserves line numbers of real tasks', () => {
+    const text = [
+      '# Example',
+      '~~~md',
+      '- [ ] **T1** - Sample',
+      '~~~',
+      '# Tasks',
+      '- [ ] **T1** - Real',
+    ].join('\n')
+    const document = parsePlanDocument(text)
+    expect(document.format).toBe('ids')
+    expect(document.items).toEqual([
+      { id: 'T1', title: 'Real', checked: false, line: 6 },
+    ])
+  })
+
+  it('skips plain and id-bearing checkboxes inside triple-backtick fences', () => {
+    const text = [
+      '# Guide',
+      '```md',
+      '- [ ] Example plain item',
+      '- [x] **E1** — Example id item',
+      '```',
+      '',
+      '- [ ] Real plain item',
+    ].join('\n')
+    const document = parsePlanDocument(text)
+    expect(document.format).toBe('plain')
+    expect(document.items).toHaveLength(1)
+    expect(document.items[0]).toMatchObject({ title: 'Real plain item', checked: false, line: 7 })
+  })
+
+  it('respects fence character and length when matching closing fences', () => {
+    const text = [
+      '````md',
+      '```',
+      '- [ ] **F1** — Inside inner backticks',
+      '```',
+      '~~~',
+      '- [ ] **F2** — Still inside four-backtick fence',
+      '````',
+      '- [ ] **R1** — Real task',
+    ].join('\n')
+    const document = parsePlanDocument(text)
+    expect(document.items).toEqual([
+      { id: 'R1', title: 'Real task', checked: false, line: 8 },
+    ])
+  })
+
+  it('does not treat inline backtick code or 4-space indented lines as fenced blocks', () => {
+    const text = [
+      '```not a fence```',
+      '- [ ] **R1** — First real task',
+      '    ```',
+      '- [ ] **R2** — Second real task',
+    ].join('\n')
+    const document = parsePlanDocument(text)
+    expect(document.items.map(item => [item.id, item.line])).toEqual([
+      ['R1', 2],
+      ['R2', 4],
+    ])
+  })
+
+  it('closes a preceding item before an indented fence and still rejects duplicate real ids', () => {
+    const text = [
+      '- [ ] **R1** — Real task',
+      '  ```md',
+      '  - [ ] **R1** — Fenced example',
+      '  ```',
+      '- [ ] **R2** — Second real task',
+    ].join('\n')
+    const document = parsePlanDocument(text)
+    expect(document.items).toEqual([
+      { id: 'R1', title: 'Real task', checked: false, line: 1 },
+      { id: 'R2', title: 'Second real task', checked: false, line: 5 },
+    ])
+
+    const dupOutside = [
+      '```md',
+      '- [ ] **T1** - Fenced',
+      '```',
+      '- [ ] **T1** - First real',
+      '- [ ] **T1** - Second real',
+    ].join('\n')
+    expect(() => parsePlanDocument(dupOutside)).toThrow(/duplicate item id "T1" on lines 4 and 5/)
+
+    const onlyFenced = [
+      '```md',
+      '- [ ] **T1** - Only example',
+      '```',
+    ].join('\n')
+    expect(() => parsePlanDocument(onlyFenced)).toThrow(/no plan items/)
+  })
 })
 
 describe('import', () => {

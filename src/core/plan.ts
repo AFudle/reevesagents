@@ -226,6 +226,8 @@ const HEADING_LINE = /^#{1,6}\s/
 const BLOCKQUOTE_LINE = /^>/
 const CONTINUATION_LINE = /^(\s+\S|\*\*)/
 const EXPLICIT_ID = /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/
+const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})(.*)$/
+const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/
 
 export interface ParsedItem {
   id: string
@@ -278,6 +280,7 @@ export function parsePlanDocument(text: string): PlanDocument {
   let explicit = 0
   let current: ParsedItem | null = null
   let sample: string | null = null
+  let fence: { char: '`' | '~', length: number } | null = null
 
   const close = (): void => {
     if (!current) return
@@ -288,6 +291,19 @@ export function parsePlanDocument(text: string): PlanDocument {
 
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index]!
+    if (fence) {
+      const closing = FENCE_CLOSE.exec(line)
+      if (closing && closing[1]![0] === fence.char && closing[1]!.length >= fence.length) {
+        fence = null
+      }
+      continue
+    }
+    const opening = FENCE_OPEN.exec(line)
+    if (opening && (opening[1]![0] === '~' || !opening[2]!.includes('`'))) {
+      close()
+      fence = { char: opening[1]![0] as '`' | '~', length: opening[1]!.length }
+      continue
+    }
     const match = ITEM_LINE.exec(line)
     if (match) {
       close()

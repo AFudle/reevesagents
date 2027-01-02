@@ -1,9 +1,9 @@
 <p align="center"><a href="https://reevesagents.com/pt/"><img src="https://raw.githubusercontent.com/EschatiaLabs/reevesagents/master/docs/assets/reevesagents-banner.gif" width="800" alt="ReevesAgents: execute assistentes de programação com IA em conjunto"></a></p>
 
-<h1 align="center">O projeto #1 gratuito e de código aberto para executar uma IA através de outra</h1>
+<h1 align="center">Execute assistentes de programação com IA lado a lado e deixe um deles liderar os outros.</h1>
 
 <p align="center">
-  O Claude Code, o Codex, o Kimi, o OpenCode, o Hermes e mais 22 agentes de programação podem iniciar-se uns aos outros via MCP.<br>
+  O Claude Code, o Codex, o Kimi, o OpenCode, o Hermes e mais 24 agentes de programação podem iniciar-se uns aos outros via MCP.<br>
   <b>Ou execute-os lado a lado a partir da CLI, da TUI, da Web UI ou do MCP.</b>
 </p>
 
@@ -70,7 +70,7 @@ Põe o Claude Code, o Codex, o OpenCode, o Hermes, o Oh My Hermes (`omh`), o Kim
 Pi, o Aider, o Gemini CLI, o Antigravity CLI, o Cline CLI, o Crush, o Goose, o Kilo Code, o
 Letta Code, o Mistral Vibe, o Grok Build, o Kiro CLI, o Factory Droid, o
 Qoder CLI, o Warp, o Junie CLI, o GitHub Copilot CLI, o Cursor CLI, o
-Rovo CLI e outras CLIs de fornecedor a correr lado a lado no tmux. Pode
+Rovo CLI, Amp, Auggie CLI e outras CLIs de fornecedor a correr lado a lado no tmux. Pode
 usá-lo como uma CLI/TUI/Web UI normal, ou associar o seu MCP opcional para que
 um agente possa criar, ler, orientar e parar os restantes.
 

@@ -1,9 +1,9 @@
 <p align="center"><a href="https://reevesagents.com/ru/"><img src="https://raw.githubusercontent.com/EschatiaLabs/reevesagents/master/docs/assets/reevesagents-banner.gif" width="800" alt="ReevesAgents: запускайте AI-ассистентов для программирования вместе"></a></p>
 
-<h1 align="center">#1 бесплатный проект с открытым кодом для запуска ИИ из другого ИИ</h1>
+<h1 align="center">Запускайте AI-ассистентов для программирования параллельно и дайте одному из них руководить остальными.</h1>
 
 <p align="center">
-  Claude Code, Codex, Kimi, OpenCode, Hermes и ещё 22 агента для программирования могут запускать друг друга по MCP.<br>
+  Claude Code, Codex, Kimi, OpenCode, Hermes и ещё 24 агента для программирования могут запускать друг друга по MCP.<br>
   <b>Или запускайте их параллельно через CLI, TUI, Web UI или MCP.</b>
 </p>
 
